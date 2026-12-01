@@ -46,31 +46,20 @@ textarea{width:100%;height:80px;direction:ltr;background:#06101f;color:#cfe;bord
 @media print{*{animation:none!important}@page{size:A4 portrait;margin:8mm}.top,.nav,dialog{display:none!important}
 body{background:#fff;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.paper{margin:0}td,th{font-size:10.5px;padding:2px 2px}td.cy b{font-size:20px}h1{font-size:22px;margin:4px 0}.hd img{width:52px;height:52px}tr.now td:not(.cy){background:none!important;box-shadow:none!important}.now .dot{display:none}}
 </style><style>body:not(.live) .top,body:not(.live) .nav{display:none} body.live #staticNotice{display:none}@media print{#staticNotice{display:none}}</style><style>.extended{margin-bottom:18px}.extended tr.now td:not(.cy){background:#f6e7b4}.extended-nav{position:sticky;top:0;z-index:5;background:#08122f;padding:6px}body:not(.live) .extended-nav{display:none}.nav{display:none!important}@media print{.extended-nav{display:none!important}.extended{break-after:page}.extended:last-child{break-after:auto}}</style><style>@media print{.extended{break-after:auto!important}thead{display:table-row-group}tr{break-inside:avoid}}</style><style id="extended-theme-style">
-/* White daytime display; preserve gold current-row animation. */
-html[data-guard-theme="day"],html[data-guard-theme="day"] body,html[data-guard-theme="day"] .w,html[data-guard-theme="day"] .top,html[data-guard-theme="day"] .extended-nav,html[data-guard-theme="day"] .paper,html[data-guard-theme="day"] .hd,html[data-guard-theme="day"] .st,html[data-guard-theme="day"] .tw,html[data-guard-theme="day"] table,html[data-guard-theme="day"] thead,html[data-guard-theme="day"] tbody{background:#fff!important;color:#12234f;color-scheme:only light}
-html[data-guard-theme="day"] .hd b,html[data-guard-theme="day"] .hd span,html[data-guard-theme="day"] th,html[data-guard-theme="day"] td.cy{color:#12234f!important;background:#fff!important}
-html[data-guard-theme="day"] th{border:1px solid #c9a24b}
-html[data-guard-theme="day"] td{background:#fff!important;color:#12234f}
-html[data-guard-theme="day"] tr.g td:not(.cy){color:#946500}
-html[data-guard-theme="day"] .extended tr.now td:not(.cy){background:#fff!important;animation:guardDayGlow 2.8s ease-in-out infinite}
-@keyframes guardDayGlow{0%,100%{box-shadow:inset 0 0 0 1px #c9a24b}50%{box-shadow:inset 0 0 12px 2px #e8c66b}}
-@media(prefers-reduced-motion:reduce){html[data-guard-theme="day"] .extended tr.now td:not(.cy){animation:none;box-shadow:inset 0 0 0 2px #c9a24b}}
-@media print{html[data-guard-theme="day"] .extended tr.now td:not(.cy){animation:none!important;box-shadow:none!important}}
-
-html[data-guard-theme="day"]{color-scheme:light}
-html[data-guard-theme="day"] body{background:#f7f8fb;color:#12234f;--g2:#755311;--nd:#fff}
-html[data-guard-theme="day"] .c{background:#fff;color:#12234f}
-html[data-guard-theme="day"] .c small{color:#755311}
-html[data-guard-theme="day"] .c b,html[data-guard-theme="day"] .c.gh b{color:#12234f}
-html[data-guard-theme="day"] button,html[data-guard-theme="day"] input,html[data-guard-theme="day"] select,html[data-guard-theme="day"] #sm{background:#fff;color:#12234f}
-html[data-guard-theme="day"] .extended-nav{background:#f7f8fb}
-html[data-guard-theme="day"] dialog{background:#fff;color:#12234f}
-html[data-guard-theme="day"] textarea{background:#fff;color:#12234f}
-html[data-guard-theme="day"] .nn{color:#526779}
-html[data-guard-theme="day"] .hd span,html[data-guard-theme="day"] td.cy{color:#f0d58a}
-html[data-guard-theme="day"] #staticNotice{color:#755311!important}
+html[data-guard-theme="day"]{color-scheme:only light!important;--page:#fff;--surface:#fff;--fg:#12234f;--accent:#946500;--edge:#c9a24b}
+html[data-guard-theme="night"],html:not([data-guard-theme]){color-scheme:only dark!important;--page:#08122f;--surface:#111e38;--fg:#f2f5fb;--accent:#f0d58a;--edge:#806b40}
+@media screen{
+html[data-guard-theme],html[data-guard-theme] body,html[data-guard-theme] .w,html[data-guard-theme] .top,html[data-guard-theme] .extended-nav{background:var(--page)!important;color:var(--fg)!important}
+html[data-guard-theme] .paper,html[data-guard-theme] .hd,html[data-guard-theme] .st,html[data-guard-theme] .tw,html[data-guard-theme] table,html[data-guard-theme] thead,html[data-guard-theme] tbody,html[data-guard-theme] th,html[data-guard-theme] td,html[data-guard-theme] .c,html[data-guard-theme] button,html[data-guard-theme] input,html[data-guard-theme] select,html[data-guard-theme] dialog,html[data-guard-theme] textarea,html[data-guard-theme] #sm{background:var(--surface)!important;color:var(--fg)!important}
+html[data-guard-theme] .paper,html[data-guard-theme] .hd,html[data-guard-theme] .st,html[data-guard-theme] th,html[data-guard-theme] td{border-color:var(--edge)!important}
+html[data-guard-theme] h1,html[data-guard-theme] .lb,html[data-guard-theme] .st small,html[data-guard-theme] .hd b,html[data-guard-theme] .c b,html[data-guard-theme] .c.gh b,html[data-guard-theme] .ft2,html[data-guard-theme] .nn{color:var(--fg)!important}
+html[data-guard-theme] .hd span,html[data-guard-theme] .sb,html[data-guard-theme] .c small,html[data-guard-theme] #ck,html[data-guard-theme] #dd,html[data-guard-theme] #lk,html[data-guard-theme] tr.g td:not(.cy),html[data-guard-theme] td.cy,html[data-guard-theme] #staticNotice{color:var(--accent)!important}
+html[data-guard-theme] .extended tr.now td:not(.cy){background:var(--surface)!important;animation:guardUnifiedGlow 2.8s ease-in-out infinite!important}
+@keyframes guardUnifiedGlow{0%,100%{box-shadow:inset 0 0 0 1px #c9a24b}50%{box-shadow:inset 0 0 12px 2px #e8c66b}}
+@media(prefers-reduced-motion:reduce){html[data-guard-theme] .extended tr.now td:not(.cy){animation:none!important;box-shadow:inset 0 0 0 2px #c9a24b}}
+}
 #guardThemeToggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:6px}
-@media print{#guardThemeToggle{display:none!important}}
+@media print{html[data-guard-theme]{color-scheme:only light!important}#guardThemeToggle{display:none!important}}
 </style><script>try{document.documentElement.dataset.guardTheme=localStorage.getItem("guard-extended-theme")==="day"?"day":"night"}catch(e){}</script></head><body><div class="w"><div id="staticNotice" style="padding:12px;color:#f4d995;text-align:center">معاينة ثابتة لجميع الكشوف الثمانية — العداد والأزرار تحتاج إلى متصفح يدعم JavaScript.</div>
 <div class="top"><div style="text-align:left"><button type="button" id="guardThemeToggle" aria-label="تبديل الوضع النهاري والليلي" aria-pressed="false">☀ الوضع النهاري</button></div><div class="dt" id="dt"></div><div class="dt" id="ck"></div><div class="dt" id="dd" style="color:var(--g2)"></div><div id="tb">وضع الاختبار — ليس التاريخ الحقيقي</div><div id="w2"></div><div id="wr">ساعة الاستلام (07:00) افتراضية مؤقتة ولم تُعتمد بعد — عدّلها من «الإعدادات»</div>
 <div class="cards"><div class="c" id="c1"><small>المستلم الحالي</small><b id="cur">—</b></div>
