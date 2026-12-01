@@ -45,8 +45,23 @@ textarea{width:100%;height:80px;direction:ltr;background:#06101f;color:#cfe;bord
 @media(max-width:600px){.paper{padding:4px}th,td{font-size:10px;padding:4px 1px}td.nt{font-size:9px}td.cy b{font-size:20px}td.cy small{font-size:8px}h1{font-size:23px}.hd{padding:6px 8px;gap:8px}.hd img{width:54px;height:54px}.hd b{font-size:14px}.hd span{font-size:12px}.st{font-size:11px}.c b{font-size:17px}#cd{font-size:20px}}
 @media print{*{animation:none!important}@page{size:A4 portrait;margin:8mm}.top,.nav,dialog{display:none!important}
 body{background:#fff;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.paper{margin:0}td,th{font-size:10.5px;padding:2px 2px}td.cy b{font-size:20px}h1{font-size:22px;margin:4px 0}.hd img{width:52px;height:52px}tr.now td:not(.cy){background:none!important;box-shadow:none!important}.now .dot{display:none}}
-</style><style>body:not(.live) .top,body:not(.live) .nav{display:none} body.live #staticNotice{display:none}@media print{#staticNotice{display:none}}</style><style>.extended{margin-bottom:18px}.extended tr.now td:not(.cy){background:#f6e7b4}.extended-nav{position:sticky;top:0;z-index:5;background:#08122f;padding:6px}body:not(.live) .extended-nav{display:none}.nav{display:none!important}@media print{.extended-nav{display:none!important}.extended{break-after:page}.extended:last-child{break-after:auto}}</style><style>@media print{.extended{break-after:auto!important}thead{display:table-row-group}tr{break-inside:avoid}}</style></head><body><div class="w"><div id="staticNotice" style="padding:12px;color:#f4d995;text-align:center">معاينة ثابتة لجميع الكشوف الثمانية — العداد والأزرار تحتاج إلى متصفح يدعم JavaScript.</div>
-<div class="top"><div class="dt" id="dt"></div><div class="dt" id="ck"></div><div class="dt" id="dd" style="color:var(--g2)"></div><div id="tb">وضع الاختبار — ليس التاريخ الحقيقي</div><div id="w2"></div><div id="wr">ساعة الاستلام (07:00) افتراضية مؤقتة ولم تُعتمد بعد — عدّلها من «الإعدادات»</div>
+</style><style>body:not(.live) .top,body:not(.live) .nav{display:none} body.live #staticNotice{display:none}@media print{#staticNotice{display:none}}</style><style>.extended{margin-bottom:18px}.extended tr.now td:not(.cy){background:#f6e7b4}.extended-nav{position:sticky;top:0;z-index:5;background:#08122f;padding:6px}body:not(.live) .extended-nav{display:none}.nav{display:none!important}@media print{.extended-nav{display:none!important}.extended{break-after:page}.extended:last-child{break-after:auto}}</style><style>@media print{.extended{break-after:auto!important}thead{display:table-row-group}tr{break-inside:avoid}}</style><style id="extended-theme-style">
+html[data-guard-theme="day"]{color-scheme:light}
+html[data-guard-theme="day"] body{background:#f7f8fb;color:#12234f;--g2:#755311;--nd:#fff}
+html[data-guard-theme="day"] .c{background:#fff;color:#12234f}
+html[data-guard-theme="day"] .c small{color:#755311}
+html[data-guard-theme="day"] .c b,html[data-guard-theme="day"] .c.gh b{color:#12234f}
+html[data-guard-theme="day"] button,html[data-guard-theme="day"] input,html[data-guard-theme="day"] select,html[data-guard-theme="day"] #sm{background:#fff;color:#12234f}
+html[data-guard-theme="day"] .extended-nav{background:#f7f8fb}
+html[data-guard-theme="day"] dialog{background:#fff;color:#12234f}
+html[data-guard-theme="day"] textarea{background:#fff;color:#12234f}
+html[data-guard-theme="day"] .nn{color:#526779}
+html[data-guard-theme="day"] .hd span,html[data-guard-theme="day"] td.cy{color:#f0d58a}
+html[data-guard-theme="day"] #staticNotice{color:#755311!important}
+#guardThemeToggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:6px}
+@media print{#guardThemeToggle{display:none!important}}
+</style><script>try{document.documentElement.dataset.guardTheme=localStorage.getItem("guard-extended-theme")==="day"?"day":"night"}catch(e){}</script></head><body><div class="w"><div id="staticNotice" style="padding:12px;color:#f4d995;text-align:center">معاينة ثابتة لجميع الكشوف الثمانية — العداد والأزرار تحتاج إلى متصفح يدعم JavaScript.</div>
+<div class="top"><div style="text-align:left"><button type="button" id="guardThemeToggle" aria-label="تبديل الوضع النهاري والليلي" aria-pressed="false">☀ الوضع النهاري</button></div><div class="dt" id="dt"></div><div class="dt" id="ck"></div><div class="dt" id="dd" style="color:var(--g2)"></div><div id="tb">وضع الاختبار — ليس التاريخ الحقيقي</div><div id="w2"></div><div id="wr">ساعة الاستلام (07:00) افتراضية مؤقتة ولم تُعتمد بعد — عدّلها من «الإعدادات»</div>
 <div class="cards"><div class="c" id="c1"><small>المستلم الحالي</small><b id="cur">—</b></div>
 <div class="c" id="c2"><small>المستلم القادم</small><b id="nxt">—</b><small id="nd"></small></div>
 <div class="c"><small>الوقت المتبقي للاستلام القادم</small><b id="cd">--:--:--</b></div></div>
@@ -170,4 +185,4 @@ function markExtended(){const d=G.dutyDay(now(),cfg);document.querySelectorAll("
 $("jumpExtended").onclick=()=>{const row=markExtended();(row||$(dutyTarget())).scrollIntoView({block:"center"})};function dutyTarget(){return G.dutyDay(now(),cfg)>LAST?"sheet0":"sheet0"}
 $("firstExtended").onclick=()=>$("sheet0").scrollIntoView();$("lastExtended").onclick=()=>document.querySelector(".extended tbody tr:last-child").scrollIntoView({block:"end"});
 notices();tick();markExtended();document.body.classList.add("live");setInterval(()=>{tick();markExtended()},500);
-</script></body></html>
+</script><script id="extended-theme-script">(()=>{const root=document.documentElement,b=document.getElementById("guardThemeToggle");function apply(day){root.dataset.guardTheme=day?"day":"night";b.textContent=day?"☾ الوضع الليلي":"☀ الوضع النهاري";b.setAttribute("aria-pressed",String(day));b.setAttribute("aria-label",day?"تفعيل الوضع الليلي":"تفعيل الوضع النهاري")}apply(root.dataset.guardTheme==="day");b.addEventListener("click",()=>{const day=root.dataset.guardTheme!=="day";apply(day);try{localStorage.setItem("guard-extended-theme",day?"day":"night")}catch(e){}})})();</script></body></html>
