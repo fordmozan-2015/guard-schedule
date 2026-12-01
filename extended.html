@@ -101,6 +101,11 @@ html body input#sim::-webkit-date-and-time-value{color:#12234f!important;-webkit
 html body input#sim::-webkit-datetime-edit{color:#12234f!important;background-color:#fff!important}
 }
 </style>
+<style id="visible-duty-glow">
+@media screen{
+html[data-guard-theme] body .extended table tr.now td:not(.cy){background:#f5df91!important;box-shadow:inset 0 0 0 1px #c9a24b;color:#12234f!important;animation:guardUnifiedGlow 2.8s ease-in-out infinite!important}
+}
+</style>
 </head><body><div class="w"><div id="staticNotice" style="padding:12px;color:#f4d995;text-align:center">معاينة ثابتة لجميع الكشوف الثمانية — العداد والأزرار تحتاج إلى متصفح يدعم JavaScript.</div>
 <div class="top"><div style="text-align:left"><button type="button" id="guardThemeToggle" aria-label="تبديل الوضع النهاري والليلي" aria-pressed="false">☀ الوضع النهاري</button></div><div class="dt" id="dt"></div><div class="dt" id="ck"></div><div class="dt" id="dd" style="color:var(--g2)"></div><div id="tb">وضع الاختبار — ليس التاريخ الحقيقي</div><div id="w2"></div><div id="wr">ساعة الاستلام (07:00) افتراضية مؤقتة ولم تُعتمد بعد — عدّلها من «الإعدادات»</div>
 <div class="cards"><div class="c" id="c1"><small>المستلم الحالي</small><b id="cur">—</b></div>
@@ -222,7 +227,7 @@ $("bc").onclick=()=>{if(!pend)return;let msg;
 if(pend.t=="save"){cfg=G.sanitize(Object.assign({},pend.n,{hc:true}),cfg);const r=G.storeSet(JSON.stringify({anchor:cfg.anchor,handover:cfg.handover,rotStart:cfg.rotStart,hc:true}));vol=!r.ok;msg=r.ok?"تم الحفظ على هذا الجهاز.":"طُبّق التعديل لهذه الجلسة فقط: تعذّر الحفظ الدائم."}
 else{const r=G.storeDel();cfg=G.sanitize(window.GUARD_CONFIG);cfg.hc=true;cfg.anchor="2026-12-02";cfg.rotStart=1;vol=!r.ok;L=G.load();L.cfg=cfg;msg=r.ok?"تمت الاستعادة.":"استُعيدت الإعدادات لهذه الجلسة فقط: تعذّر مسح المحفوظ."}
 notices();lockUI(true);clearPend(msg);fill();tick()};
-function markExtended(){const d=G.dutyDay(now(),cfg);document.querySelectorAll(".extended tr.now").forEach(e=>e.classList.remove("now"));const row=document.querySelector('.extended tr[data-day="'+d+'"]');if(row)row.classList.add("now");return row}
+function markExtended(){const d=G.dutyDay(now(),cfg);const row=document.querySelector('.extended tr[data-day="'+d+'"]');document.querySelectorAll(".extended tr.now").forEach(e=>{if(e!==row)e.classList.remove("now")});if(row&&!row.classList.contains("now"))row.classList.add("now");return row}
 $("jumpExtended").onclick=()=>{const row=markExtended();(row||$(dutyTarget())).scrollIntoView({block:"center"})};function dutyTarget(){return G.dutyDay(now(),cfg)>LAST?"sheet0":"sheet0"}
 $("firstExtended").onclick=()=>$("sheet0").scrollIntoView();$("lastExtended").onclick=()=>document.querySelector(".extended tbody tr:last-child").scrollIntoView({block:"end"});
 notices();tick();markExtended();document.body.classList.add("live");setInterval(()=>{tick();markExtended()},500);
