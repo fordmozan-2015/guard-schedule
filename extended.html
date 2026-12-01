@@ -46,6 +46,17 @@ textarea{width:100%;height:80px;direction:ltr;background:#06101f;color:#cfe;bord
 @media print{*{animation:none!important}@page{size:A4 portrait;margin:8mm}.top,.nav,dialog{display:none!important}
 body{background:#fff;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.paper{margin:0}td,th{font-size:10.5px;padding:2px 2px}td.cy b{font-size:20px}h1{font-size:22px;margin:4px 0}.hd img{width:52px;height:52px}tr.now td:not(.cy){background:none!important;box-shadow:none!important}.now .dot{display:none}}
 </style><style>body:not(.live) .top,body:not(.live) .nav{display:none} body.live #staticNotice{display:none}@media print{#staticNotice{display:none}}</style><style>.extended{margin-bottom:18px}.extended tr.now td:not(.cy){background:#f6e7b4}.extended-nav{position:sticky;top:0;z-index:5;background:#08122f;padding:6px}body:not(.live) .extended-nav{display:none}.nav{display:none!important}@media print{.extended-nav{display:none!important}.extended{break-after:page}.extended:last-child{break-after:auto}}</style><style>@media print{.extended{break-after:auto!important}thead{display:table-row-group}tr{break-inside:avoid}}</style><style id="extended-theme-style">
+/* White daytime display; preserve gold current-row animation. */
+html[data-guard-theme="day"],html[data-guard-theme="day"] body,html[data-guard-theme="day"] .w,html[data-guard-theme="day"] .top,html[data-guard-theme="day"] .extended-nav,html[data-guard-theme="day"] .paper,html[data-guard-theme="day"] .hd,html[data-guard-theme="day"] .st,html[data-guard-theme="day"] .tw,html[data-guard-theme="day"] table,html[data-guard-theme="day"] thead,html[data-guard-theme="day"] tbody{background:#fff!important;color:#12234f;color-scheme:only light}
+html[data-guard-theme="day"] .hd b,html[data-guard-theme="day"] .hd span,html[data-guard-theme="day"] th,html[data-guard-theme="day"] td.cy{color:#12234f!important;background:#fff!important}
+html[data-guard-theme="day"] th{border:1px solid #c9a24b}
+html[data-guard-theme="day"] td{background:#fff!important;color:#12234f}
+html[data-guard-theme="day"] tr.g td:not(.cy){color:#946500}
+html[data-guard-theme="day"] .extended tr.now td:not(.cy){background:#fff!important;animation:guardDayGlow 2.8s ease-in-out infinite}
+@keyframes guardDayGlow{0%,100%{box-shadow:inset 0 0 0 1px #c9a24b}50%{box-shadow:inset 0 0 12px 2px #e8c66b}}
+@media(prefers-reduced-motion:reduce){html[data-guard-theme="day"] .extended tr.now td:not(.cy){animation:none;box-shadow:inset 0 0 0 2px #c9a24b}}
+@media print{html[data-guard-theme="day"] .extended tr.now td:not(.cy){animation:none!important;box-shadow:none!important}}
+
 html[data-guard-theme="day"]{color-scheme:light}
 html[data-guard-theme="day"] body{background:#f7f8fb;color:#12234f;--g2:#755311;--nd:#fff}
 html[data-guard-theme="day"] .c{background:#fff;color:#12234f}
