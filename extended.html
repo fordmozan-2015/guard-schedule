@@ -59,7 +59,18 @@ html body .extended tr.now td:not(.cy){background:var(--surface)!important;anima
 @media(prefers-reduced-motion:reduce){html body .extended tr.now td:not(.cy){animation:none!important;box-shadow:inset 0 0 0 2px #c9a24b}}
 #guardThemeToggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:6px}
 @media print{html[data-guard-theme]{--page:#fff;--surface:#fff;--fg:#12234f;--accent:#946500;--edge:#c9a24b}#guardThemeToggle{display:none!important}}
-</style><script>try{document.documentElement.dataset.guardTheme=localStorage.getItem("guard-extended-theme")==="day"?"day":"night"}catch(e){}</script></head><body><div class="w"><div id="staticNotice" style="padding:12px;color:#f4d995;text-align:center">معاينة ثابتة لجميع الكشوف الثمانية — العداد والأزرار تحتاج إلى متصفح يدعم JavaScript.</div>
+</style><script>try{document.documentElement.dataset.guardTheme=localStorage.getItem("guard-extended-theme")==="day"?"day":"night"}catch(e){}</script><style id="day-table-reference">
+@media screen {
+html[data-guard-theme="day"]{--page:#ffffff;--surface:#fbfaf4;--fg:#12234f;--accent:#946500;--edge:#c9a24b}
+html[data-guard-theme="day"] body .extended th{background:#0f1d57!important;color:#fff!important;border:1px solid #c9a24b!important}
+html[data-guard-theme="day"] body .extended td.cy{background:#0f1d57!important;color:#f0d58a!important;border-color:#c9a24b!important}
+html[data-guard-theme="day"] body .extended td:not(.cy){border:1px solid #e2d6b0!important}
+html[data-guard-theme="day"] body .extended tr.f td{border-top:2px solid #c9a24b!important}
+html[data-guard-theme="day"] body .extended tr.g td:not(.cy){color:#946500!important}
+html[data-guard-theme="day"] body .extended .st{border:2px solid #c9a24b!important}
+}
+</style>
+</head><body><div class="w"><div id="staticNotice" style="padding:12px;color:#f4d995;text-align:center">معاينة ثابتة لجميع الكشوف الثمانية — العداد والأزرار تحتاج إلى متصفح يدعم JavaScript.</div>
 <div class="top"><div style="text-align:left"><button type="button" id="guardThemeToggle" aria-label="تبديل الوضع النهاري والليلي" aria-pressed="false">☀ الوضع النهاري</button></div><div class="dt" id="dt"></div><div class="dt" id="ck"></div><div class="dt" id="dd" style="color:var(--g2)"></div><div id="tb">وضع الاختبار — ليس التاريخ الحقيقي</div><div id="w2"></div><div id="wr">ساعة الاستلام (07:00) افتراضية مؤقتة ولم تُعتمد بعد — عدّلها من «الإعدادات»</div>
 <div class="cards"><div class="c" id="c1"><small>المستلم الحالي</small><b id="cur">—</b></div>
 <div class="c" id="c2"><small>المستلم القادم</small><b id="nxt">—</b><small id="nd"></small></div>
