@@ -1,6 +1,6 @@
 /* guard-schedule service worker: offline copy of extended.html with validated, atomic updates. */
 "use strict";
-const VERSION = "2026-12-05.8";
+const VERSION = "2026-12-13.1";
 const CACHE = "guard-schedule-" + VERSION;
 const PAGE = "extended.html";
 const CORE = [PAGE, "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
@@ -83,9 +83,8 @@ async function refreshPageNow() {
   if (changed) await cache.put(key, res.clone());
   return { res, changed, hadOld: !!old };
 }
-async function handlePage() {
+async function handlePage(net) {
   const cache = await caches.open(CACHE), cached = await cache.match(abs(PAGE));
-  const net = refreshPage();
   if (!cached) {
     try { return (await net).res; }
     catch (e) { return fetchBounded(abs(PAGE), { cache: "no-store" }, FALLBACK_ABORT_MS).catch(() => new Response("", { status: 504, statusText: "offline" })); }
@@ -129,7 +128,13 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url), scope = new URL(self.registration.scope);
   if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
   const rel = url.pathname.slice(scope.pathname.length);
-  if (rel === PAGE) { event.respondWith(handlePage()); event.waitUntil(healCore()); return; }
+  if (rel === PAGE) {
+    const net = refreshPage();
+    event.waitUntil(net.catch(() => {}));
+    event.respondWith(handlePage(net));
+    event.waitUntil(healCore());
+    return;
+  }
   if (CORE.includes(rel)) {
     event.respondWith(serveCore(rel));
   }
