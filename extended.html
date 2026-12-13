@@ -127,6 +127,61 @@ html body #gpCal{background:#0f1d57!important;color:#fff!important;-webkit-text-
 @media print{.gp-row,#gpUpd,#gpCal,#gpDlg{display:none!important}}
 </style>
 <!-- guard-pwa:head:end -->
+<style id="guard-formal-20261213">
+/* Formal screen-only finish. Printed layout and all duty data stay unchanged. */
+@media screen {
+html[data-guard-theme="night"],html:not([data-guard-theme]){--page:#07172b;--surface:#10223a;--fg:#edf1f7;--accent:#dec28a;--edge:#48566b}
+html body .w{max-width:1100px}
+html body .extended{border:1px solid var(--edge)!important;border-radius:14px;padding:16px;margin:18px 0 28px;box-shadow:0 10px 28px #00000016}
+html body .extended .hd{border-radius:8px;border-bottom:1px solid #b79b63!important;padding:12px 18px}
+html body .extended h1{font-size:32px;letter-spacing:0;margin:18px 0 4px}
+html body .extended .st{border:1px solid var(--edge)!important;border-radius:8px;margin:16px 0;overflow:hidden}
+html body .extended .tw{position:relative;padding:5px 0 10px}
+html body .extended table{font-size:16px}
+html body .extended table th{padding:11px 5px;font-size:16px;color:var(--accent)!important;background:#192d46!important;border-color:#536075!important}
+html body .extended table td:not(.cy){padding:8px 5px;font-size:16px;border-color:var(--edge)!important;transition:padding .45s ease,background-color .45s ease}
+html body .extended table td.nt{font-size:14px}
+html body .extended table td.cy{background:#142840!important;color:#dfc58e!important;border-color:#536075!important}
+html[data-guard-theme="night"] body .extended table tr:nth-child(even) td:not(.cy){background:#14273e!important}
+html body .top .cards .c{background:#10223a!important;border:1px solid #8e7c57!important;border-radius:12px;padding:14px 8px;box-shadow:none}
+html body .top .cards .c b{color:#edf1f7!important}
+html body .top .cards .c small{color:#dec28a!important;font-size:14px}
+html body .extended-nav{border-bottom:1px solid var(--edge);padding:10px 0}
+html body button{min-height:42px;border-color:#a58b57!important;border-radius:8px;box-shadow:none}
+html body .dot{animation:none!important}
+html[data-guard-theme] body .extended table tr.now td:not(.cy){
+animation:none!important;background:#253a51!important;color:#fff6df!important;
+padding-top:11px;padding-bottom:11px;
+border-top:1px solid #d9ba78!important;border-bottom:1px solid #d9ba78!important;
+box-shadow:0 7px 10px -8px #000,inset 0 1px 0 #ffffff14!important
+}
+html[data-guard-theme="day"] body .extended table tr.now td:not(.cy){background:#f2e9d6!important;color:#172b43!important}
+html[data-guard-theme="day"] body .extended table th{color:#fff!important}
+.guard-duty-edge{position:absolute;pointer-events:none;z-index:2;overflow:hidden;direction:ltr}
+.guard-duty-edge::before,.guard-duty-edge::after{
+content:"";position:absolute;left:-25%;width:25%;height:4px;
+background:linear-gradient(90deg,#c6a35a66,#fff2c7 50%,#c6a35a66);
+clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);
+animation:guardEdgeSweep 3s linear infinite
+}
+.guard-duty-edge::before{top:0}.guard-duty-edge::after{bottom:0}
+@keyframes guardEdgeSweep{0%{left:-25%;opacity:0}10%{opacity:1}80%{opacity:1}100%{left:100%;opacity:0}}
+@media(max-width:600px){
+html body .extended{padding:6px;border-radius:10px}
+html body .extended h1{font-size:26px}
+html body .extended table{min-width:760px}
+html body .extended table th,html body .extended table td:not(.cy){font-size:16px;padding-left:5px;padding-right:5px}
+html body .extended table td.nt{font-size:14px}
+html body .extended .hd{padding:8px;gap:8px}
+html body .extended .st{font-size:13px}
+}
+}
+@media(prefers-reduced-motion:reduce){
+.guard-duty-edge::before,.guard-duty-edge::after{animation:none!important;display:none}
+html body .extended table td{transition:none!important}
+}
+@media print{.guard-duty-edge{display:none!important}}
+</style>
 </head><body><div class="w"><div id="staticNotice" style="padding:12px;color:#f4d995;text-align:center">معاينة ثابتة لجميع الكشوف الثمانية — العداد والأزرار تحتاج إلى متصفح يدعم JavaScript.</div>
 <div class="top"><div style="text-align:left"><button type="button" id="guardThemeToggle" aria-label="تبديل الوضع النهاري والليلي" aria-pressed="false">☀️ الوضع النهاري</button></div><div class="dt" id="dt"></div><div class="dt" id="ck"></div><div class="dt" id="dd" style="color:var(--g2)"></div><div id="tb">وضع الاختبار — ليس التاريخ الحقيقي</div><div id="w2"></div><div id="wr">ساعة الاستلام (07:00) معتمدة — يمكن تعديلها من «الإعدادات»</div>
 <div class="cards"><div class="c" id="c1"><small>المستلم الحالي</small><b id="cur">—</b></div>
@@ -438,4 +493,46 @@ calBtn.onclick = function () { summary(); $("gpDlg").showModal(); };
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <!-- guard-pwa:body:end -->
+<script id="guard-formal-motion-20261213">
+/* Decorative only: uses the existing .now state; never changes schedule data. */
+(function(){
+"use strict";
+var wraps=Array.prototype.slice.call(document.querySelectorAll(".extended .tw"));
+var entries=wraps.map(function(w){
+var edge=document.createElement("div");
+edge.className="guard-duty-edge";edge.setAttribute("aria-hidden","true");edge.hidden=true;w.appendChild(edge);
+return {wrap:w,edge:edge};
+});
+var pending=false;
+function position(){
+pending=false;
+entries.forEach(function(e){
+var row=e.wrap.querySelector("tr.now");
+var cells=row?Array.prototype.filter.call(row.cells,function(c){return !c.classList.contains("cy");}):[];
+if(!cells.length){e.edge.hidden=true;return;}
+var box=e.wrap.getBoundingClientRect();
+var rects=cells.map(function(c){return c.getBoundingClientRect();});
+var left=Math.min.apply(null,rects.map(function(r){return r.left;}));
+var right=Math.max.apply(null,rects.map(function(r){return r.right;}));
+var top=Math.min.apply(null,rects.map(function(r){return r.top;}));
+var bottom=Math.max.apply(null,rects.map(function(r){return r.bottom;}));
+e.edge.style.left=(left-box.left+e.wrap.scrollLeft-e.wrap.clientLeft)+"px";
+e.edge.style.top=(top-box.top+e.wrap.scrollTop-e.wrap.clientTop-1)+"px";
+e.edge.style.width=(right-left)+"px";e.edge.style.height=(bottom-top+2)+"px";e.edge.hidden=false;
+});
+}
+function queue(){if(!pending){pending=true;requestAnimationFrame(position);}}
+wraps.forEach(function(w){
+var table=w.querySelector("table");
+if(table)new MutationObserver(queue).observe(table,{subtree:true,attributes:true,attributeFilter:["class"]});
+if(window.ResizeObserver){var ro=new ResizeObserver(queue);ro.observe(w);if(table)ro.observe(table);}
+w.addEventListener("scroll",queue,{passive:true});
+w.addEventListener("transitionend",queue);
+});
+window.addEventListener("resize",queue,{passive:true});
+window.addEventListener("pageshow",queue);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(queue);
+queue();
+})();
+</script>
 </body></html>
