@@ -343,22 +343,26 @@ body.live .top .cards{display:none}
 .kx-fly>.b{position:absolute;inset:-1.3px}.kx-fly>.b .kd{inset:0;background:none;box-shadow:none}
 html.kx-on .guard-duty-edge .kd{visibility:hidden}
 
-/* خامات الصفحة في الوضع الليلي */
+/* خامات الصفحة في الوضع الليلي: نفس الخلفية التي وراء الدائرة، ثابتة خلف الجدول أثناء التمرير */
 html[data-guard-theme="night"]{--page:#05070d;--surface:#0b1833;--edge:#8d7440;--fg:#f4f1ea;--accent:#f0d9a4}
-html[data-guard-theme="night"] body{background:radial-gradient(130% 620px at 50% 300px,#1d1405,#05070d 72%) no-repeat #05070d!important}
+html[data-guard-theme="night"] body{background:none!important}
+html[data-guard-theme="night"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(95% 52% at 50% 46%,#4a3108 0%,#221705 50%,#0000 100%),linear-gradient(180deg,#05070d 0%,#080806 60%,#05080f 82%,#0a1220 100%)}
 html[data-guard-theme="night"] body .w,html[data-guard-theme="night"] body .top{background:none!important}
-html[data-guard-theme="night"] body .paper.extended{background:linear-gradient(165deg,#17305f 0,#0b1a3a 260px,#081329 700px)!important;border:1px solid #b8934a!important;border-radius:18px;box-shadow:inset 0 1px 0 #ffffff26,0 24px 40px -20px #000}
-html[data-guard-theme="night"] body .extended .hd,html[data-guard-theme="night"] body .extended .st,html[data-guard-theme="night"] body .extended .tw,html[data-guard-theme="night"] body .extended table,html[data-guard-theme="night"] body .extended thead,html[data-guard-theme="night"] body .extended tbody,html[data-guard-theme="night"] body .extended tr{background:none!important}
-html[data-guard-theme="night"] body .extended table th{background:#0a1734!important;border-color:#b8934a80!important}
-html[data-guard-theme="night"] body .extended table tr:not(.now) td:not(.cy){background:#0a1631!important;border-color:#24375f!important}
+html[data-guard-theme="night"] body .paper.extended{background:none!important;border:1px solid #b8934a!important;border-radius:18px;box-shadow:none}
+html[data-guard-theme="night"][data-guard-theme] body .paper.extended .hd,html[data-guard-theme="night"][data-guard-theme] body .paper.extended .st,html[data-guard-theme="night"][data-guard-theme] body .paper.extended .st div,html[data-guard-theme="night"][data-guard-theme] body .paper.extended .tw,html[data-guard-theme="night"][data-guard-theme] body .paper.extended table,html[data-guard-theme="night"][data-guard-theme] body .paper.extended table thead,html[data-guard-theme="night"][data-guard-theme] body .paper.extended table tbody,html[data-guard-theme="night"][data-guard-theme] body .paper.extended table tr{background:none!important}
+html[data-guard-theme="night"] body .extended .hd img{border-radius:50%}
+html[data-guard-theme="night"] body .extended table th{background:#0b0802!important;color:#f0d9a4!important;border-color:#b8934a80!important}
+html[data-guard-theme="night"] body .extended table tr:not(.now) td:not(.cy){background:none!important;border-color:#b8934a3d!important}
 html[data-guard-theme="night"] body .extended table tr.f:not(.now) td:not(.cy){border-top-color:#b8934a!important}
+
+html[data-guard-theme="night"] .kx.kx-home{overflow:visible}html[data-guard-theme="night"] .kx-home .kx-bg{display:none}
 
 /* الأزرار */
 html[data-guard-theme] body #jumpExtended{background:linear-gradient(170deg,var(--x-ch1),var(--x-ch2))!important;color:#2a1f08!important;-webkit-text-fill-color:#2a1f08!important;border-color:#fff3d0!important;font-weight:700}
 html[data-guard-theme] body .extended-nav button{border-radius:999px;padding-inline:12px;font-size:14.5px}
 
 /* صف اليوم الفعلي */
-html[data-guard-theme] body .extended table tr.now.now td:not(.cy){height:62px;padding:0!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important;line-height:0!important;background:#060b18!important;transition:none!important;animation:none!important}
+html[data-guard-theme] body .extended table tr.now.now td:not(.cy){height:62px;padding:0!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important;line-height:0!important;background:none!important;transition:none!important;animation:none!important}
 html[data-guard-theme="day"] body .extended table tr.now.now td:not(.cy){background:#fffdf7!important}
 html[data-guard-theme] body .guard-duty-edge{overflow:visible;font-family:DutySans,-apple-system,sans-serif}
 html[data-guard-theme] body .guard-duty-edge::before,html[data-guard-theme] body .guard-duty-edge::after{content:none}
